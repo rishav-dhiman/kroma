@@ -20,23 +20,23 @@ Everything renders locally in your browser. Your files never leave your device.
 
 ## Studio Capabilities
 
-| Area | Capabilities |
-| :--- | :--- |
-| **Frame Styles** | Browser, Terminal, Code Editor, Minimal Card, Laptop, and Phone mockups |
-| **Canvas & Mesh** | 12+ curated mesh gradients, solid colors, custom gradients, film grain, `16:9` / `4:3` / `1:1` / `9:16` ratios |
-| **Precision Controls** | 3D perspective tilt, separate X/Y padding, corner radius, window dots, custom headers, and watermarks |
-| **Code & URL Capture** | Syntax-highlighted code rendering via Shiki and live URL capture via `/api/capture` |
-| **Export & Presets** | One-click 2× Retina WebP, lossless PNG, JPEG, shareable layout URLs, and local **Saved Presets** |
+| Area                   | Capabilities                                                                                                   |
+| :--------------------- | :------------------------------------------------------------------------------------------------------------- |
+| **Frame Styles**       | Browser, Terminal, Code Editor, Minimal Card, Laptop, and Phone mockups                                        |
+| **Canvas & Mesh**      | 12+ curated mesh gradients, solid colors, custom gradients, film grain, `16:9` / `4:3` / `1:1` / `9:16` ratios |
+| **Precision Controls** | 3D perspective tilt, separate X/Y padding, corner radius, window dots, custom headers, and watermarks          |
+| **Code & URL Capture** | Syntax-highlighted code rendering via Shiki and live URL capture via `/api/capture`                            |
+| **Export & Presets**   | One-click 2× Retina WebP, lossless PNG, JPEG, shareable layout URLs, and local **Saved Presets**               |
 
 ---
 
 ## Keyboard Shortcuts
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl + V` / `Cmd + V` | Paste screenshot directly from clipboard |
-| `Drag & Drop` | Drop any `PNG`, `JPG`, or `WebP` onto the canvas |
-| `Escape` | Close active dropdowns or preset modal |
+| Shortcut               | Action                                           |
+| :--------------------- | :----------------------------------------------- |
+| `Ctrl + V` / `Cmd + V` | Paste screenshot directly from clipboard         |
+| `Drag & Drop`          | Drop any `PNG`, `JPG`, or `WebP` onto the canvas |
+| `Escape`               | Close active dropdowns or preset modal           |
 
 ---
 

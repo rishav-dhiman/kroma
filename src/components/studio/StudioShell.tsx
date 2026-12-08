@@ -673,7 +673,7 @@ export function StudioShell() {
           </div>
 
           {/* Inspector Body */}
-          <div className="flex-1 overflow-y-auto p-4">
+          <div className="flex-1 overflow-y-auto overscroll-contain will-change-scroll [transform:translateZ(0)] p-4 [scrollbar-gutter:stable]">
             {activeTab === 'frame' && (
               <div className="space-y-5">
                 {/* Section 1: Theme Style (5 Square Swatch Tiles + Checkmark Badge) */}

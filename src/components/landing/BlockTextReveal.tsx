@@ -51,6 +51,7 @@ interface Props {
     speed: number
     highlight?: HighlightItem[]
     style?: React.CSSProperties
+    waitForReady?: boolean
 }
 
 /** Resting plate colour of a highlight, mirroring the item control's default. */
@@ -175,6 +176,7 @@ export default function BlockTextReveal(props: Partial<Props>) {
             { text: "purpose,", block: true, color: "#FFFFFF", rounded: 32, textColor: "#000000" },
         ],
         style,
+        waitForReady = false,
     } = props
 
     const revealType = normalizeReveal(revealTypeProp)
@@ -553,6 +555,18 @@ export default function BlockTextReveal(props: Partial<Props>) {
             raf = requestAnimationFrame(tick)
         }
 
+        const playIfReady = () => {
+            if (!waitForReady) {
+                play()
+                return
+            }
+            const onReady = () => {
+                window.removeEventListener("kroma:landing-ready", onReady)
+                play()
+            }
+            window.addEventListener("kroma:landing-ready", onReady)
+        }
+
         const check = () => {
             if (!armed) return
             const el = hostRef.current
@@ -560,12 +574,12 @@ export default function BlockTextReveal(props: Partial<Props>) {
             const rect = el.getBoundingClientRect()
             const vh = window.innerHeight || 0
             const triggerY =
-                viewport === "top" ? 0 : viewport === "bottom" ? vh : vh / 2
+                viewport === "top" ? 0 : viewport === "bottom" ? vh : vh * 0.9
             if (rect.top <= triggerY) {
                 armed = false
                 window.removeEventListener("scroll", check)
                 window.removeEventListener("resize", check)
-                play()
+                playIfReady()
             }
         }
 

@@ -4,11 +4,13 @@ import { Logo } from '@/components/studio/Logo';
 import { HeroShowcase } from '@/components/landing/HeroShowcase';
 import { BeforeAfterShowcase } from '@/components/landing/BeforeAfterShowcase';
 import BlockTextReveal from '@/components/landing/BlockTextReveal';
+import { LandingReadyGate } from '@/components/landing/LandingReadyGate';
 import { StudioControlsPreview } from '@/components/landing/StudioControlsPreview';
 
 export default function HomePage() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#FAFAFB] text-zinc-950">
+      <LandingReadyGate />
       {/* Subtle Studio Stage Dot-Grid */}
       <div
         aria-hidden="true"
@@ -50,6 +52,7 @@ export default function HomePage() {
             <BlockTextReveal
               text="Turn raw screenshots into studio-grade frames."
               align="left"
+              waitForReady
               textColor="#09090B"
               blockColor="#18181B"
               revealType="lines"
