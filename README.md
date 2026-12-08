@@ -30,6 +30,35 @@ Everything renders locally in your browser. Your files never leave your device.
 
 ---
 
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Ctrl + V` / `Cmd + V` | Paste screenshot directly from clipboard |
+| `Drag & Drop` | Drop any `PNG`, `JPG`, or `WebP` onto the canvas |
+| `Escape` | Close active dropdowns or preset modal |
+
+---
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── api/capture/        # Live URL capture endpoint
+│   ├── studio/             # Interactive studio workspace
+│   ├── opengraph-image.tsx # Dynamic 1200×630 social preview card
+│   ├── layout.tsx          # DM Sans + Geist Mono + Vercel Analytics
+│   └── page.tsx            # Gallery White landing page
+└── components/
+    ├── canvas/             # Frame stage & mesh background renderer
+    ├── frames/             # Browser, Terminal, Code, Laptop & Phone frames
+    ├── landing/            # HeroShowcase, BeforeAfterShowcase, StudioControlsPreview
+    └── studio/             # StudioShell, Saved Presets & export controls
+```
+
+---
+
 ## Tech Stack
 
 - **Framework**: Next.js 16.5.0 (App Router, Turbopack)
