@@ -659,42 +659,8 @@ export function StudioShell() {
 
         {/* Right Tactile Bento Inspector (SUPERRBOOK Style) */}
         <aside className="flex w-87 shrink-0 flex-col border-l border-[#E4E4E7] bg-[#FAFAFB]">
-          {/* Input Mode Switcher (Screenshot / Code) */}
-          <div className="mx-4 mt-3.5 grid grid-cols-2 gap-1 rounded-xl border border-[#E4E4E7] bg-[#F1F1F4] p-1">
-            <button
-              type="button"
-              onClick={() => {
-                setState((p) => ({ ...p, inputMode: 'image' }));
-                if (activeTab === 'code') setActiveTab('image');
-              }}
-              className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition ${
-                state.inputMode === 'image'
-                  ? 'bg-white text-[#18181B] shadow-[0_1px_4px_rgba(20,18,14,0.06)]'
-                  : 'text-[#71717A] hover:text-[#18181B]'
-              }`}
-            >
-              <ImageIcon className="h-3.5 w-3.5" />
-              <span>Screenshot</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setState((p) => ({ ...p, inputMode: 'code' }));
-                if (activeTab === 'image') setActiveTab('code');
-              }}
-              className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition ${
-                state.inputMode === 'code'
-                  ? 'bg-white text-[#18181B] shadow-[0_1px_4px_rgba(20,18,14,0.06)]'
-                  : 'text-[#71717A] hover:text-[#18181B]'
-              }`}
-            >
-              <Code2 className="h-3.5 w-3.5" />
-              <span>Code</span>
-            </button>
-          </div>
-
           {/* Segmented Pill Tab Bar */}
-          <div className="mx-4 mt-2.5 grid grid-cols-4 gap-1 rounded-2xl border border-[#E4E4E7] bg-[#F1F1F4] p-1">
+          <div className="mx-4 mt-4 grid grid-cols-4 gap-1 rounded-2xl border border-[#E4E4E7] bg-[#F1F1F4] p-1">
             {(
               [
                 { id: 'frame', label: 'Frame', icon: Layers },
@@ -1531,6 +1497,41 @@ export function StudioShell() {
                     ))}
                   </div>
                 </div>
+              </div>
+            )}
+
+            {(activeTab === 'image' || activeTab === 'code') && (
+              <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl border border-[#E4E4E7] bg-[#F1F1F4] p-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setState((p) => ({ ...p, inputMode: 'image' }));
+                    setActiveTab('image');
+                  }}
+                  className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition ${
+                    state.inputMode === 'image'
+                      ? 'bg-white text-[#18181B] shadow-[0_1px_4px_rgba(20,18,14,0.06)]'
+                      : 'text-[#71717A] hover:text-[#18181B]'
+                  }`}
+                >
+                  <ImageIcon className="h-3.5 w-3.5" />
+                  <span>Screenshot</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setState((p) => ({ ...p, inputMode: 'code' }));
+                    setActiveTab('code');
+                  }}
+                  className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition ${
+                    state.inputMode === 'code'
+                      ? 'bg-white text-[#18181B] shadow-[0_1px_4px_rgba(20,18,14,0.06)]'
+                      : 'text-[#71717A] hover:text-[#18181B]'
+                  }`}
+                >
+                  <Code2 className="h-3.5 w-3.5" />
+                  <span>Code</span>
+                </button>
               </div>
             )}
 
