@@ -1,12 +1,12 @@
 <div align="center">
 
-![kroma. — Screenshot & Code Frame Studio](./public/banner.webp)
-
 # kroma.
 
 **Turn raw screenshots and code snippets into studio-grade frames, right in your browser.**
 
 **[Launch Live Studio →](https://kroma-frame-studio.vercel.app/)**
+
+![kroma. — Screenshot & Code Frame Studio](./public/banner.webp)
 
 `100% Client-Side` · `Zero Sign-Up` · `2× Retina Export` · `Gallery White Studio`
 
