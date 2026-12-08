@@ -1,19 +1,32 @@
+<div align="center">
+
 # kroma.
 
 **Turn raw screenshots and code snippets into studio-grade frames, right in your browser.**
 
-Kroma is a browser-native screenshot and code frame studio. Everything runs **100% client-side** with zero sign-up, zero uploads, and instant 2× Retina exports.
+`100% Client-Side` · `Zero Sign-Up` · `2× Retina Export` · `Gallery White Studio`
+
+</div>
 
 ---
 
-## Features
+## Overview
 
-- **6 Frame Styles**: Browser, Terminal, Code Editor, Minimal Card, Laptop, and Phone mockups.
-- **Studio Backgrounds**: 12+ curated mesh gradients, solid colors, custom gradients, and adjustable film grain.
-- **Precision Controls**: 3D perspective tilt, separate X/Y padding, corner radius, window dots, custom headers, and watermarks.
-- **Code & URL Capture**: Syntax-highlighted code rendering with Shiki, or live URL capture via `/api/capture`.
-- **Instant Local Export**: Export 2× Retina WebP, lossless PNG, or JPEG in one click, or share any layout via a single URL.
-- **Saved Presets**: Save and apply custom studio configurations locally.
+**Kroma** is a browser-native screenshot and code frame studio built for developers, designers, and indie makers. Drop any image, paste from clipboard (`Ctrl+V`), write syntax-highlighted code, or capture a live URL—then style it with device mockups, mesh gradients, 3D perspective tilt, and film grain.
+
+Everything renders locally in your browser. Your files never leave your device.
+
+---
+
+## Studio Capabilities
+
+| Area | Capabilities |
+| :--- | :--- |
+| **Frame Styles** | Browser, Terminal, Code Editor, Minimal Card, Laptop, and Phone mockups |
+| **Canvas & Mesh** | 12+ curated mesh gradients, solid colors, custom gradients, film grain, `16:9` / `4:3` / `1:1` / `9:16` ratios |
+| **Precision Controls** | 3D perspective tilt, separate X/Y padding, corner radius, window dots, custom headers, and watermarks |
+| **Code & URL Capture** | Syntax-highlighted code rendering via Shiki and live URL capture via `/api/capture` |
+| **Export & Presets** | One-click 2× Retina WebP, lossless PNG, JPEG, shareable layout URLs, and local **Saved Presets** |
 
 ---
 
@@ -27,16 +40,19 @@ Kroma is a browser-native screenshot and code frame studio. Everything runs **10
 
 ---
 
-## Local Development
+## Getting Started
 
 ```bash
+# Install dependencies
 pnpm install
+
+# Start the development server
 pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Build & Lint
+### Verification
 
 ```bash
 pnpm lint
@@ -47,7 +63,6 @@ pnpm build
 
 ## Deployment
 
-1. Push this repository to GitHub.
-2. Import the project on [Vercel](https://vercel.com) and click **Deploy**.
-3. Set `NEXT_PUBLIC_SITE_URL` in **Project Settings → Environment Variables** to your production domain so Open Graph images resolve cleanly.
-4. Enable **Analytics** in the Vercel dashboard to track unique visitors.
+1. Import the repository on [Vercel](https://vercel.com) and click **Deploy**.
+2. Set `NEXT_PUBLIC_SITE_URL` in **Project Settings → Environment Variables** to your production domain so dynamic Open Graph images (`/opengraph-image`) resolve cleanly.
+3. Enable **Analytics** in the Vercel dashboard to track unique visitors without cookies.
