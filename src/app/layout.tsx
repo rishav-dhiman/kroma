@@ -5,10 +5,15 @@ import '@fontsource-variable/geist-mono';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://kroma.studio'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://kroma-frame-studio.vercel.app'),
   title: 'Kroma — Screenshot & Code Frame Studio',
   description:
     'Everything you need, right in your browser. Wrap screenshots and syntax-highlighted code snippets in polished, shareable frames with zero sign-up.',
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
   openGraph: {
     title: 'Kroma — Screenshot & Code Frame Studio',
     description:
