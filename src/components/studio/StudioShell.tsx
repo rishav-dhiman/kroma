@@ -84,6 +84,21 @@ export function StudioShell() {
     };
   });
   const [activeTab, setActiveTab] = useState<InspectorTab>('frame');
+
+  useEffect(() => {
+    const mode = new URLSearchParams(window.location.search).get('mode');
+    if (mode !== 'code' && mode !== 'url') return;
+    const raf = requestAnimationFrame(() => {
+      if (mode === 'code') {
+        setState((p) => ({ ...p, inputMode: 'code' }));
+        setActiveTab('code');
+      } else if (mode === 'url') {
+        setState((p) => ({ ...p, inputMode: 'image' }));
+        setActiveTab('image');
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
   const [exporting, setExporting] = useState(false);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const [lastExportSize, setLastExportSize] = useState<string | null>(null);
