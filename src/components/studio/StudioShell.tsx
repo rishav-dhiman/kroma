@@ -61,15 +61,6 @@ const FRAME_OPTIONS: Array<{ id: FrameStyle; label: string }> = [
 export function StudioShell() {
   const [state, setState] = useState<StudioState>(() => {
     if (typeof window === 'undefined') return INITIAL_STUDIO_STATE;
-    const pendingImg = sessionStorage.getItem('kroma-pending-image');
-    if (pendingImg) {
-      sessionStorage.removeItem('kroma-pending-image');
-      return {
-        ...INITIAL_STUDIO_STATE,
-        inputMode: 'image',
-        imageUrl: pendingImg,
-      };
-    }
     const decoded = decodePresetFromHash(window.location.hash);
     if (!decoded) return INITIAL_STUDIO_STATE;
     return {
@@ -86,6 +77,19 @@ export function StudioShell() {
   const [activeTab, setActiveTab] = useState<InspectorTab>('frame');
 
   useEffect(() => {
+    const pendingImg = sessionStorage.getItem('kroma-pending-image');
+    if (pendingImg) {
+      sessionStorage.removeItem('kroma-pending-image');
+      const raf = requestAnimationFrame(() => {
+        setState((p) => ({
+          ...p,
+          inputMode: 'image',
+          imageUrl: pendingImg,
+        }));
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+
     const mode = new URLSearchParams(window.location.search).get('mode');
     if (mode !== 'code' && mode !== 'url') return;
     const raf = requestAnimationFrame(() => {
