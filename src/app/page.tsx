@@ -229,6 +229,40 @@ export default function HomePage() {
             </p>
           </div>
         </div>
+
+        <div className="border-t border-[#E4E4E7]">
+          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6 text-xs text-zinc-500">
+            <p>
+              Built by{' '}
+              <a
+                href="https://imrishav.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-zinc-950 underline-offset-4 hover:underline"
+              >
+                Rishav Dhiman
+              </a>
+            </p>
+            <div className="flex items-center gap-4">
+              <a
+                href="https://github.com/rishav-dhiman/kroma"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-zinc-950 hover:text-zinc-700"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://imrishav.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-zinc-950 hover:text-zinc-700"
+              >
+                Portfolio
+              </a>
+            </div>
+          </div>
+        </div>
       </footer>
     </div>
   );
