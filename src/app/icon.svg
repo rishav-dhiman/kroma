@@ -1,4 +1,6 @@
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1000" viewBox="0 0 1000 1000" enable-background="new 0 0 1000 1000" xml:space="preserve" height="1000">
+<defs><clipPath id="kroma-rounded"><rect x="0" y="0" width="1000" height="1000" rx="220" /></clipPath></defs>
+<g clip-path="url(#kroma-rounded)">
 <path fill="#FFFFFF" opacity="1.000000" stroke="none" d="
 M530.000000,1001.000000 
 	C353.333344,1001.000000 177.166672,1001.000000 1.000000,1001.000000 
@@ -114,4 +116,5 @@ M539.233582,755.835999
 	C539.083679,755.587036 539.232117,755.373047 539.601074,755.093384 
 	C539.932922,755.361877 539.836304,755.642944 539.233582,755.835999 
 z"></path>
+</g>
 </svg>
