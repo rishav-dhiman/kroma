@@ -3,9 +3,12 @@ import { NextRequest, NextResponse } from 'next/server';
 async function captureWithMicrolink(targetUrl: string): Promise<string> {
   const apiUrl = `https://api.microlink.io/?url=${encodeURIComponent(
     targetUrl
-  )}&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1440&viewport.height=900&viewport.deviceScaleFactor=2`;
+  )}&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1440&viewport.height=900&viewport.deviceScaleFactor=2&force=true`;
 
-  const res = await fetch(apiUrl, { signal: AbortSignal.timeout(15000) });
+  const res = await fetch(apiUrl, {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(15000),
+  });
   if (!res.ok) {
     throw new Error(`Screenshot service returned ${res.status}`);
   }
