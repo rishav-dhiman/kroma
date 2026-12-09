@@ -1,19 +1,44 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+export const maxDuration = 30;
+
 async function captureWithMicrolink(targetUrl: string): Promise<string> {
+  // 1. Request the screenshot URL as JSON (avoids redirect socket drops)
   const apiUrl = `https://api.microlink.io/?url=${encodeURIComponent(
     targetUrl
-  )}&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1440&viewport.height=900&viewport.deviceScaleFactor=2&force=true`;
+  )}&screenshot=true&meta=false&viewport.width=1440&viewport.height=900&viewport.deviceScaleFactor=2`;
 
-  const res = await fetch(apiUrl, {
+  const metaRes = await fetch(apiUrl, {
     cache: 'no-store',
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(20000),
   });
-  if (!res.ok) {
-    throw new Error(`Screenshot service returned ${res.status}`);
+
+  if (!metaRes.ok) {
+    throw new Error(`Screenshot API returned ${metaRes.status}`);
   }
-  const contentType = res.headers.get('content-type') || 'image/png';
-  const arrayBuffer = await res.arrayBuffer();
+
+  const json = (await metaRes.json()) as {
+    status?: string;
+    data?: { screenshot?: { url?: string } };
+  };
+
+  const screenshotUrl = json?.data?.screenshot?.url;
+  if (!screenshotUrl) {
+    throw new Error('Screenshot URL missing from service response');
+  }
+
+  // 2. Download the actual image directly from Microlink's CDN
+  const imgRes = await fetch(screenshotUrl, {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(10000),
+  });
+
+  if (!imgRes.ok) {
+    throw new Error(`Failed to download screenshot image (${imgRes.status})`);
+  }
+
+  const contentType = imgRes.headers.get('content-type') || 'image/png';
+  const arrayBuffer = await imgRes.arrayBuffer();
   const base64 = Buffer.from(arrayBuffer).toString('base64');
   return `data:${contentType};base64,${base64}`;
 }
@@ -66,7 +91,10 @@ export async function POST(req: NextRequest) {
     const dataUrl = await captureWithMicrolink(targetUrl);
     return NextResponse.json({ dataUrl, url: targetUrl });
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Failed to capture URL';
+    const cause =
+      err instanceof Error && err.cause instanceof Error ? ` (${err.cause.message})` : '';
+    const message =
+      err instanceof Error ? `${err.message}${cause}` : 'Failed to capture URL';
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
