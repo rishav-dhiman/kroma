@@ -4,11 +4,16 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/geist-mono';
 import './globals.css';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kroma-frame-studio.vercel.app';
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://kroma-frame-studio.vercel.app'),
+  metadataBase: new URL(siteUrl),
   title: 'Kroma — Screenshot & Code Frame Studio',
   description:
     'Everything you need, right in your browser. Wrap screenshots and syntax-highlighted code snippets in polished, shareable frames with zero sign-up.',
+  alternates: {
+    canonical: '/',
+  },
   icons: {
     icon: '/icon.svg',
     shortcut: '/icon.svg',
@@ -18,13 +23,24 @@ export const metadata: Metadata = {
     title: 'Kroma — Screenshot & Code Frame Studio',
     description:
       'Wrap screenshots and code snippets in polished frames directly in your browser. No sign-up, no install.',
+    url: siteUrl,
+    siteName: 'Kroma',
     type: 'website',
+    images: [
+      {
+        url: '/og-card.webp',
+        width: 1200,
+        height: 630,
+        alt: 'Kroma — Screenshot & Code Frame Studio',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Kroma — Screenshot & Code Frame Studio',
     description:
       'Wrap screenshots and code snippets in polished frames directly in your browser.',
+    images: ['/og-card.webp'],
   },
 };
 

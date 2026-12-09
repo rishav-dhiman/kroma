@@ -128,7 +128,7 @@ export function MeshGradientEditor({ config, onChange }: MeshGradientEditorProps
               >
                 {active && (
                   <span className="absolute -top-1.5 -right-1.5 z-10 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-[#18181B] text-white shadow">
-                    <Check className="h-2.5 w-2.5 stroke-[3]" />
+                    <Check className="h-2.5 w-2.5 stroke-3" />
                   </span>
                 )}
                 <div

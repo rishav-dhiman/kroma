@@ -16,7 +16,7 @@
 
 ## Overview
 
-**Kroma** is a browser-native screenshot and code frame studio built for developers, designers, and indie makers. Drop any image, paste from clipboard (`Ctrl+V`), write syntax-highlighted code, or capture a live URL—then style it with device mockups, mesh gradients, 3D perspective tilt, and film grain.
+**Kroma** is a browser-native screenshot and code frame studio built for developers, designers, and indie makers. Drop any image, paste from clipboard (`Ctrl+V`), write syntax-highlighted code, or capture any live URL—then style it with device mockups, mesh gradients, 3D perspective tilt, and film grain.
 
 Everything renders locally in your browser. Your files never leave your device.
 
@@ -29,7 +29,7 @@ Everything renders locally in your browser. Your files never leave your device.
 | **Frame Styles**       | Browser, Terminal, Code Editor, Minimal Card, Laptop, and Phone mockups                                        |
 | **Canvas & Mesh**      | 12+ curated mesh gradients, solid colors, custom gradients, film grain, `16:9` / `4:3` / `1:1` / `9:16` ratios |
 | **Precision Controls** | 3D perspective tilt, separate X/Y padding, corner radius, window dots, custom headers, and watermarks          |
-| **Code & URL Capture** | Syntax-highlighted code rendering via Shiki and live URL capture via `/api/capture`                            |
+| **Code & URL Capture** | Syntax-highlighted code via Shiki, fast live URL capture via `/api/capture`, and one-click Force Refresh (`↻`) |
 | **Export & Presets**   | One-click 2× Retina WebP, lossless PNG, JPEG, shareable layout URLs, and local **Saved Presets**               |
 
 ---
@@ -47,12 +47,18 @@ Everything renders locally in your browser. Your files never leave your device.
 ## Project Structure
 
 ```text
+public/
+├── banner.webp             # GitHub README hero banner
+└── og-card.webp            # Social preview card (Open Graph & Twitter)
+
 src/
 ├── app/
-│   ├── api/capture/        # Live URL capture endpoint
+│   ├── api/capture/        # Live URL capture endpoint (cached + on-demand force refresh)
 │   ├── studio/             # Interactive studio workspace
-│   ├── opengraph-image.tsx # Dynamic 1200×630 social preview card
-│   ├── layout.tsx          # DM Sans + Geist Mono + Vercel Analytics
+│   ├── icon.svg            # Rounded brand favicon
+│   ├── robots.ts           # Search engine crawler rules
+│   ├── sitemap.ts          # Dynamic XML sitemap
+│   ├── layout.tsx          # DM Sans + Geist Mono + SEO metadata & Vercel Analytics
 │   └── page.tsx            # Gallery White landing page
 └── components/
     ├── canvas/             # Frame stage & mesh background renderer
@@ -65,7 +71,7 @@ src/
 
 ## Tech Stack
 
-- **Framework**: Next.js 16.5.0 (App Router, Turbopack)
+- **Framework**: Next.js 16.5.0 (App Router, Turbopack, Cache Components)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4 (`DM Sans Variable` & `Geist Mono Variable`)
 - **Rendering**: Shiki + HTML5 Canvas (`html-to-image`)
@@ -97,5 +103,5 @@ pnpm build
 ## Deployment
 
 1. Import the repository on [Vercel](https://vercel.com) and click **Deploy**.
-2. Set `NEXT_PUBLIC_SITE_URL` in **Project Settings → Environment Variables** to your production domain so dynamic Open Graph images (`/opengraph-image`) resolve cleanly.
+2. Set `NEXT_PUBLIC_SITE_URL` (`https://kroma-frame-studio.vercel.app`) in **Project Settings → Environment Variables** so Open Graph metadata (`og-card.webp`) and `sitemap.xml` resolve cleanly.
 3. Enable **Analytics** in the Vercel dashboard to track unique visitors without cookies.

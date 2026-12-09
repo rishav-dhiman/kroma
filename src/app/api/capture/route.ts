@@ -2,15 +2,17 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export const maxDuration = 30;
 
-async function captureWithMicrolink(targetUrl: string): Promise<string> {
+async function captureWithMicrolink(targetUrl: string, forceFresh = false): Promise<string> {
   // 1. Request the screenshot URL as JSON (avoids redirect socket drops)
   const apiUrl = `https://api.microlink.io/?url=${encodeURIComponent(
     targetUrl
-  )}&screenshot=true&meta=false&viewport.width=1440&viewport.height=900&viewport.deviceScaleFactor=2`;
+  )}&screenshot=true&meta=false&viewport.width=1440&viewport.height=900&viewport.deviceScaleFactor=2${
+    forceFresh ? '&force=true' : ''
+  }`;
 
   const metaRes = await fetch(apiUrl, {
     cache: 'no-store',
-    signal: AbortSignal.timeout(20000),
+    signal: AbortSignal.timeout(forceFresh ? 25000 : 20000),
   });
 
   if (!metaRes.ok) {
@@ -45,8 +47,9 @@ async function captureWithMicrolink(targetUrl: string): Promise<string> {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = (await req.json()) as { url?: string };
+    const body = (await req.json()) as { url?: string; force?: boolean };
     const rawUrl = body.url?.trim();
+    const forceFresh = Boolean(body.force);
     if (!rawUrl) {
       return NextResponse.json({ error: 'URL is required' }, { status: 400 });
     }
@@ -88,7 +91,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const dataUrl = await captureWithMicrolink(targetUrl);
+    const dataUrl = await captureWithMicrolink(targetUrl, forceFresh);
     return NextResponse.json({ dataUrl, url: targetUrl });
   } catch (err) {
     const cause =

@@ -113,6 +113,7 @@ export function StudioShell() {
   );
   const [captureUrl, setCaptureUrl] = useState('');
   const [capturing, setCapturing] = useState(false);
+  const [forceRefreshing, setForceRefreshing] = useState(false);
   const [captureError, setCaptureError] = useState<string | null>(null);
   const exportRef = useRef<HTMLDivElement>(null);
   const exportMenuRef = useRef<HTMLDivElement>(null);
@@ -219,9 +220,10 @@ export function StudioShell() {
     setPresetModalOpen(false);
   };
 
-  const handleCaptureUrl = async () => {
+  const handleCaptureUrl = async (force = false) => {
     if (!captureUrl.trim()) return;
     setCapturing(true);
+    setForceRefreshing(force);
     setCaptureError(null);
     try {
       const res = await fetch('/api/capture', {
@@ -231,6 +233,7 @@ export function StudioShell() {
           url: captureUrl.trim(),
           width: state.canvas.width,
           height: state.canvas.height,
+          force,
         }),
       });
       const data = (await res.json()) as { dataUrl?: string; url?: string; error?: string };
@@ -249,6 +252,7 @@ export function StudioShell() {
       setCaptureError('Network error while capturing URL');
     } finally {
       setCapturing(false);
+      setForceRefreshing(false);
     }
   };
 
@@ -692,7 +696,7 @@ export function StudioShell() {
           </div>
 
           {/* Inspector Body */}
-          <div className="flex-1 overflow-y-auto overscroll-contain will-change-scroll [transform:translateZ(0)] p-4 [scrollbar-gutter:stable]">
+          <div className="flex-1 overflow-y-auto overscroll-contain will-change-scroll transform-[translateZ(0)] p-4 scrollbar-gutter-stable">
             {activeTab === 'frame' && (
               <div className="space-y-5">
                 {/* Section 1: Theme Style (5 Square Swatch Tiles + Checkmark Badge) */}
@@ -1553,10 +1557,19 @@ export function StudioShell() {
                     <button
                       type="button"
                       disabled={capturing}
-                      onClick={handleCaptureUrl}
+                      onClick={() => handleCaptureUrl(false)}
                       className="inline-flex items-center justify-center rounded-xl bg-[#18181B] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#2A2926] disabled:opacity-50"
                     >
-                      {capturing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Go'}
+                      {capturing && !forceRefreshing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Go'}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!captureUrl.trim() || capturing}
+                      onClick={() => handleCaptureUrl(true)}
+                      title="Force fresh capture (bypass cache)"
+                      className="inline-flex items-center justify-center rounded-xl border border-[#E4E4E7] bg-white px-2.5 py-1.5 text-[#52525B] transition hover:border-[#D4D4D8] hover:text-[#18181B] disabled:opacity-50"
+                    >
+                      <RotateCw className={`h-3.5 w-3.5 ${capturing && forceRefreshing ? 'animate-spin' : ''}`} />
                     </button>
                   </div>
                   {captureError && (

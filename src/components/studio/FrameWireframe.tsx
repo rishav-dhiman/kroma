@@ -16,7 +16,7 @@ export function FrameWireframe({ style }: { style: FrameStyle }) {
     return (
       <div className="flex flex-col items-center">
         <div className="flex h-10 w-16 flex-col overflow-hidden rounded-t-md border-2 border-[#18181B] bg-[#FAFAFB] p-1 shadow-sm">
-          <div className="h-full w-full rounded-[2px] bg-[#E4E4E7]" />
+          <div className="h-full w-full rounded-xs bg-[#E4E4E7]" />
         </div>
         <div className="h-1.5 w-20 rounded-b-md bg-[#18181B]" />
       </div>
