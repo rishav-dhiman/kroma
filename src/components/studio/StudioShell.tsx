@@ -36,8 +36,11 @@ import {
   decodePresetFromHash,
   deletePreset,
   encodePresetToHash,
+  clearWatermarkPreference,
   loadSavedPresets,
+  loadWatermarkPreference,
   SavedPreset,
+  saveWatermarkPreference,
   savePreset,
 } from '@/lib/storage';
 import { buildMeshBackgroundCss } from '@/components/canvas/BackgroundLayer';
@@ -46,6 +49,7 @@ import { MeshGradientEditor } from '@/components/editor/MeshGradientEditor';
 import { Logo } from '@/components/studio/Logo';
 import { FrameWireframe } from '@/components/studio/FrameWireframe';
 import { SelectMenu } from '@/components/studio/SelectMenu';
+import { ToolbarSelectMenu } from '@/components/studio/ToolbarSelectMenu';
 
 type InspectorTab = 'frame' | 'background' | 'canvas' | 'code' | 'image';
 
@@ -59,42 +63,53 @@ const FRAME_OPTIONS: Array<{ id: FrameStyle; label: string }> = [
 ];
 
 export function StudioShell() {
-  const [state, setState] = useState<StudioState>(() => {
-    if (typeof window === 'undefined') return INITIAL_STUDIO_STATE;
-    const decoded = decodePresetFromHash(window.location.hash);
-    if (!decoded) return INITIAL_STUDIO_STATE;
-    return {
-      ...INITIAL_STUDIO_STATE,
-      ...decoded,
-      frame: { ...INITIAL_STUDIO_STATE.frame, ...decoded.frame },
-      overlay: { ...INITIAL_STUDIO_STATE.overlay, ...decoded.overlay },
-      watermark: { ...INITIAL_STUDIO_STATE.watermark, ...decoded.watermark },
-      code: { ...INITIAL_STUDIO_STATE.code, ...decoded.code },
-      background: { ...INITIAL_STUDIO_STATE.background, ...decoded.background },
-      canvas: { ...INITIAL_STUDIO_STATE.canvas, ...decoded.canvas },
-    };
-  });
+  const [state, setState] = useState<StudioState>(INITIAL_STUDIO_STATE);
   const [activeTab, setActiveTab] = useState<InspectorTab>('frame');
+  const [savedPresets, setSavedPresets] = useState<SavedPreset[]>([]);
 
   useEffect(() => {
+    const decoded = decodePresetFromHash(window.location.hash);
+    const watermarkPreference = loadWatermarkPreference();
     const pendingImg = sessionStorage.getItem('kroma-pending-image');
-    if (pendingImg) {
-      sessionStorage.removeItem('kroma-pending-image');
-      const raf = requestAnimationFrame(() => {
-        setState((p) => ({
-          ...p,
+    const mode = new URLSearchParams(window.location.search).get('mode');
+    if (pendingImg) sessionStorage.removeItem('kroma-pending-image');
+
+    const raf = requestAnimationFrame(() => {
+      if (decoded) {
+        setState((previous) => ({
+          ...previous,
+          ...decoded,
+          frame: { ...INITIAL_STUDIO_STATE.frame, ...decoded.frame },
+          overlay: { ...INITIAL_STUDIO_STATE.overlay, ...decoded.overlay },
+          watermark: {
+            ...INITIAL_STUDIO_STATE.watermark,
+            ...decoded.watermark,
+            enabled:
+              decoded.watermark?.enabled ??
+              watermarkPreference ??
+              INITIAL_STUDIO_STATE.watermark.enabled,
+          },
+          code: { ...INITIAL_STUDIO_STATE.code, ...decoded.code },
+          background: { ...INITIAL_STUDIO_STATE.background, ...decoded.background },
+          canvas: { ...INITIAL_STUDIO_STATE.canvas, ...decoded.canvas },
+        }));
+      } else if (watermarkPreference !== null) {
+        setState((previous) => ({
+          ...previous,
+          watermark: { ...previous.watermark, enabled: watermarkPreference },
+        }));
+      }
+
+      setSavedPresets(loadSavedPresets());
+
+      if (pendingImg) {
+        setState((previous) => ({
+          ...previous,
           inputMode: 'image',
           imageUrl: pendingImg,
         }));
-      });
-      return () => cancelAnimationFrame(raf);
-    }
-
-    const mode = new URLSearchParams(window.location.search).get('mode');
-    if (mode !== 'code' && mode !== 'url') return;
-    const raf = requestAnimationFrame(() => {
-      if (mode === 'code') {
-        setState((p) => ({ ...p, inputMode: 'code' }));
+      } else if (mode === 'code') {
+        setState((previous) => ({ ...previous, inputMode: 'code' }));
         setActiveTab('code');
       } else if (mode === 'url') {
         setState((p) => ({ ...p, inputMode: 'image' }));
@@ -108,9 +123,6 @@ export function StudioShell() {
   const [lastExportSize, setLastExportSize] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
-  const [savedPresets, setSavedPresets] = useState<SavedPreset[]>(() =>
-    typeof window === 'undefined' ? [] : loadSavedPresets()
-  );
   const [captureUrl, setCaptureUrl] = useState('');
   const [capturing, setCapturing] = useState(false);
   const [forceRefreshing, setForceRefreshing] = useState(false);
@@ -325,7 +337,7 @@ export function StudioShell() {
 
   return (
     <div
-      className="flex h-screen w-screen flex-col overflow-hidden bg-[#FAFAFB] text-[#18181B]"
+      className="flex min-h-[100svh] w-full flex-col overflow-x-hidden bg-[#FAFAFB] text-[#18181B] lg:h-screen lg:min-h-0 lg:overflow-hidden"
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
         e.preventDefault();
@@ -345,20 +357,17 @@ export function StudioShell() {
       />
 
       {/* Top Header (SUPERRBOOK Architectural Bar) */}
-      <header className="relative z-30 flex h-14 shrink-0 items-center justify-between border-b border-[#E4E4E7] bg-[#FAFAFB] px-6">
-        <div className="flex items-center gap-6">
+      <header className="relative z-30 flex h-14 shrink-0 items-center justify-between border-b border-[#E4E4E7] bg-[#FAFAFB] px-4 sm:px-6">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-6">
           <Link
             href="/"
-            className="flex items-center gap-2.5 transition-opacity hover:opacity-80"
+            className="flex shrink-0 items-center gap-2.5 transition-opacity hover:opacity-80"
             title="Back to Home"
           >
             <Logo className="h-8 w-8 shadow-[0_1px_4px_rgba(0,0,0,0.04)]" />
-            <h1 className="text-[18px] font-semibold tracking-[-0.04em] text-zinc-950">
-              kroma<span className="text-zinc-400">.</span>
-            </h1>
           </Link>
 
-          <div className="hidden items-center gap-1.5 text-xs text-[#A1A1AA] sm:flex">
+          <div className="hidden items-center gap-1.5 text-xs text-[#A1A1AA] lg:flex">
             <span>Studio</span>
             <span>/</span>
             <span className="font-medium text-[#18181B]">
@@ -371,21 +380,21 @@ export function StudioShell() {
         </div>
 
         {/* Soft Square Action Buttons + Export */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E4E4E7] bg-white px-3 text-xs font-medium text-[#27272A] shadow-[0_1px_4px_rgba(20,18,14,0.04)] transition hover:border-[#D4D4D8] hover:text-[#18181B]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-xs font-medium text-[#27272A] shadow-[0_1px_4px_rgba(20,18,14,0.04)] transition hover:border-[#D4D4D8] hover:text-[#18181B] sm:h-9 sm:w-auto sm:gap-1.5 sm:px-3"
             title="Upload screenshot"
           >
-            <Upload className="h-3.5 w-3.5" /> Upload
+            <Upload className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Upload</span>
           </button>
 
           <div ref={presetsMenuRef} className="relative">
             <button
               type="button"
               onClick={() => setPresetsMenuOpen((v) => !v)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-[#52525B] shadow-[0_1px_4px_rgba(20,18,14,0.04)] transition hover:border-[#D4D4D8] hover:text-[#18181B]"
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-[#52525B] shadow-[0_1px_4px_rgba(20,18,14,0.04)] transition hover:border-[#D4D4D8] hover:text-[#18181B] sm:h-9 sm:w-9"
               title="Saved Presets"
             >
               <BookmarkPlus className="h-4 w-4" />
@@ -458,7 +467,7 @@ export function StudioShell() {
           <button
             type="button"
             onClick={handleShareLink}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-[#52525B] shadow-[0_1px_4px_rgba(20,18,14,0.04)] transition hover:border-[#D4D4D8] hover:text-[#18181B]"
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-[#52525B] shadow-[0_1px_4px_rgba(20,18,14,0.04)] transition hover:border-[#D4D4D8] hover:text-[#18181B] sm:h-9 sm:w-9"
             title="Copy shareable preset URL"
           >
             {shared ? <Check className="h-4 w-4 text-emerald-600" /> : <Link2 className="h-4 w-4" />}
@@ -466,22 +475,26 @@ export function StudioShell() {
 
           <button
             type="button"
-            onClick={() => setState(INITIAL_STUDIO_STATE)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-[#52525B] shadow-[0_1px_4px_rgba(20,18,14,0.04)] transition hover:border-[#D4D4D8] hover:text-[#18181B]"
+            onClick={() => {
+              clearWatermarkPreference();
+              setState(INITIAL_STUDIO_STATE);
+            }}
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-[#52525B] shadow-[0_1px_4px_rgba(20,18,14,0.04)] transition hover:border-[#D4D4D8] hover:text-[#18181B] sm:h-9 sm:w-9"
             title="Reset to defaults"
           >
             <RotateCcw className="h-4 w-4" />
           </button>
 
-          <span className="mx-1 h-5 w-px bg-[#E4E4E7]" />
+          <span className="mx-1 hidden h-5 w-px bg-[#E4E4E7] sm:block" />
 
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E4E4E7] bg-white px-3 text-xs font-medium text-[#27272A] shadow-[0_1px_4px_rgba(20,18,14,0.04)] transition hover:border-[#D4D4D8] hover:text-[#18181B]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-xs font-medium text-[#27272A] shadow-[0_1px_4px_rgba(20,18,14,0.04)] transition hover:border-[#D4D4D8] hover:text-[#18181B] sm:h-9 sm:w-auto sm:gap-1.5 sm:px-3"
+            title={copied ? 'Copied' : 'Copy frame'}
           >
             {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-            {copied ? 'Copied' : 'Copy'}
+            <span className="hidden sm:inline">{copied ? 'Copied' : 'Copy'}</span>
           </button>
 
           <div ref={exportMenuRef} className="relative">
@@ -489,12 +502,15 @@ export function StudioShell() {
               type="button"
               onClick={() => setExportMenuOpen((o) => !o)}
               disabled={exporting}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-zinc-950 px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-zinc-800 active:scale-[0.98] disabled:opacity-50"
+              className="inline-flex h-8 items-center gap-0.5 rounded-full bg-zinc-950 px-2 text-xs font-semibold text-white shadow-sm transition hover:bg-zinc-800 active:scale-[0.98] disabled:opacity-50 sm:h-9 sm:gap-1.5 sm:px-4"
             >
               <Download className="h-3.5 w-3.5" />
-              {exporting
-                ? 'Exporting…'
-                : `Export ${state.exportScale}× ${state.exportFormat.toUpperCase()}`}
+              <span className="sm:hidden">{exporting ? 'Exporting…' : 'Export'}</span>
+              <span className="hidden sm:inline">
+                {exporting
+                  ? 'Exporting…'
+                  : `Export ${state.exportScale}× ${state.exportFormat.toUpperCase()}`}
+              </span>
               {lastExportSize && !exporting && (
                 <span className="ml-1 rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-medium text-white tabular-nums">
                   {lastExportSize}
@@ -587,11 +603,11 @@ export function StudioShell() {
       </header>
 
       {/* Main 2-Column Stage + Right Tactile Bento Inspector */}
-      <div className="relative flex flex-1 overflow-hidden bg-[#FAFAFB]">
+      <div className="relative flex flex-1 flex-col overflow-visible bg-[#FAFAFB] lg:min-h-0 lg:flex-row lg:overflow-hidden">
         {/* Center Stage Well + Bottom Floating Dock */}
-        <div className="relative flex flex-1 flex-col p-5">
+        <div className="relative flex h-[55svh] min-h-80 max-h-[36rem] w-full min-w-0 flex-none flex-col p-3 sm:p-4 lg:h-auto lg:min-h-0 lg:max-h-none lg:flex-1 lg:p-5">
           <div
-            className="relative flex flex-1 overflow-hidden rounded-3xl border border-zinc-200/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_2px_12px_rgba(0,0,0,0.025)]"
+            className="relative flex min-h-0 flex-1 overflow-hidden rounded-3xl border border-zinc-200/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_2px_12px_rgba(0,0,0,0.025)]"
             style={{
               background:
                 'radial-gradient(ellipse 80% 70% at 50% 45%, #FFFFFF 0%, #F4F4F6 70%, #ECECEE 100%)',
@@ -604,65 +620,101 @@ export function StudioShell() {
             />
 
             {/* Floating Bottom Quick-Dock */}
-            <div className="pointer-events-none absolute bottom-4 left-1/2 z-20 -translate-x-1/2">
-              <div className="pointer-events-auto flex h-10 items-center gap-0.5 rounded-full border border-[#E4E4E7] bg-white/90 p-1 text-[11.5px] shadow-[0_8px_28px_rgba(20,18,14,0.08)] backdrop-blur-2xl">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setState((p) => ({ ...p, inputMode: 'image' }));
-                    setActiveTab('image');
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium transition active:scale-[0.97] ${
-                    state.inputMode === 'image'
-                      ? 'bg-[#F1F1F4] text-[#18181B] ring-1 ring-black/8'
-                      : 'text-[#52525B] hover:text-[#18181B]'
-                  }`}
-                >
-                  <ImageIcon className="h-3.5 w-3.5" /> Screenshot
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setState((p) => ({ ...p, inputMode: 'code' }));
-                    setActiveTab('code');
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium transition active:scale-[0.97] ${
-                    state.inputMode === 'code'
-                      ? 'bg-[#F1F1F4] text-[#18181B] ring-1 ring-black/8'
-                      : 'text-[#52525B] hover:text-[#18181B]'
-                  }`}
-                >
-                  <Code2 className="h-3.5 w-3.5" /> Code
-                </button>
+            <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 sm:inset-x-4 md:inset-x-auto md:bottom-4 md:left-1/2 md:w-max md:-translate-x-1/2">
+              <div className="pointer-events-auto grid w-full grid-cols-[0.9fr_1.1fr] gap-1 rounded-2xl border border-[#E4E4E7] bg-white/90 p-1.5 text-[11.5px] shadow-[0_8px_28px_rgba(20,18,14,0.08)] backdrop-blur-2xl md:hidden">
+                <div className="min-w-0">
+                  <ToolbarSelectMenu
+                    ariaLabel="Content type"
+                    value={state.inputMode}
+                    icon={state.inputMode === 'image' ? ImageIcon : Code2}
+                    options={[
+                      { value: 'image', label: 'Screenshot' },
+                      { value: 'code', label: 'Code' },
+                    ]}
+                    onChange={(inputMode) => {
+                      setState((p) => ({ ...p, inputMode }));
+                      setActiveTab(inputMode);
+                    }}
+                  />
+                </div>
 
-                <span className="mx-1 h-4 w-px bg-[#E4E4E7]" />
+                <div className="min-w-0">
+                  <ToolbarSelectMenu
+                    ariaLabel="Frame style"
+                    value={state.frame.style}
+                    options={FRAME_OPTIONS.map((option) => ({
+                      value: option.id,
+                      label: option.label,
+                    }))}
+                    onChange={(style) => {
+                      setState((p) => ({ ...p, frame: { ...p.frame, style } }));
+                    }}
+                  />
+                </div>
+              </div>
 
-                {FRAME_OPTIONS.map((opt) => (
+              <div className="pointer-events-auto hidden h-10 w-max items-center gap-0.5 rounded-full border border-[#E4E4E7] bg-white/90 p-1 text-[11.5px] shadow-[0_8px_28px_rgba(20,18,14,0.08)] backdrop-blur-2xl md:flex">
+                <div className="flex items-center gap-0.5">
                   <button
-                    key={opt.id}
                     type="button"
-                    onClick={() =>
-                      setState((p) => ({
-                        ...p,
-                        frame: { ...p.frame, style: opt.id },
-                      }))
-                    }
-                    className={`rounded-full px-2.5 py-1 font-medium whitespace-nowrap transition active:scale-[0.97] ${
-                      state.frame.style === opt.id
-                        ? 'bg-[#F1F1F4] text-[#18181B]'
+                    onClick={() => {
+                      setState((p) => ({ ...p, inputMode: 'image' }));
+                      setActiveTab('image');
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium transition active:scale-[0.97] ${
+                      state.inputMode === 'image'
+                        ? 'bg-[#F1F1F4] text-[#18181B] ring-1 ring-black/8'
                         : 'text-[#52525B] hover:text-[#18181B]'
                     }`}
                   >
-                    {opt.label}
+                    <ImageIcon className="h-3.5 w-3.5" /> Screenshot
                   </button>
-                ))}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setState((p) => ({ ...p, inputMode: 'code' }));
+                      setActiveTab('code');
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium transition active:scale-[0.97] ${
+                      state.inputMode === 'code'
+                        ? 'bg-[#F1F1F4] text-[#18181B] ring-1 ring-black/8'
+                        : 'text-[#52525B] hover:text-[#18181B]'
+                    }`}
+                  >
+                    <Code2 className="h-3.5 w-3.5" /> Code
+                  </button>
+                </div>
+
+                <span className="mx-1 h-4 w-px bg-[#E4E4E7]" />
+
+                <div className="flex items-center">
+                  {FRAME_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() =>
+                        setState((p) => ({
+                          ...p,
+                          frame: { ...p.frame, style: opt.id },
+                        }))
+                      }
+                      className={`rounded-full px-2.5 py-1 font-medium whitespace-nowrap transition active:scale-[0.97] ${
+                        state.frame.style === opt.id
+                          ? 'bg-[#F1F1F4] text-[#18181B]'
+                          : 'text-[#52525B] hover:text-[#18181B]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Right Tactile Bento Inspector (SUPERRBOOK Style) */}
-        <aside className="flex w-87 shrink-0 flex-col border-l border-[#E4E4E7] bg-[#FAFAFB]">
+        <aside className="mx-auto flex w-full max-w-[380px] shrink-0 flex-col border-t border-[#E4E4E7] bg-[#FAFAFB] lg:mx-0 lg:min-h-0 lg:w-87 lg:max-w-none lg:border-t-0 lg:border-l">
           {/* Segmented Pill Tab Bar */}
           <div className="mx-4 mt-4 grid grid-cols-4 gap-1 rounded-2xl border border-[#E4E4E7] bg-[#F1F1F4] p-1">
             {(
@@ -696,7 +748,7 @@ export function StudioShell() {
           </div>
 
           {/* Inspector Body */}
-          <div className="flex-1 overflow-y-auto overscroll-contain will-change-scroll transform-[translateZ(0)] p-4 scrollbar-gutter-stable">
+          <div className="flex-none overflow-visible overscroll-contain p-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:will-change-scroll lg:transform-[translateZ(0)] lg:scrollbar-gutter-stable">
             {activeTab === 'frame' && (
               <div className="space-y-5">
                 {/* Section 1: Theme Style (5 Square Swatch Tiles + Checkmark Badge) */}
@@ -989,19 +1041,31 @@ export function StudioShell() {
 
                       <button
                         type="button"
-                        onClick={() =>
+                        aria-pressed={state.watermark.enabled}
+                        title={
+                          state.watermark.enabled
+                            ? 'Signature enabled'
+                            : 'Add signature to export'
+                        }
+                        onClick={() => {
+                          const enabled = !state.watermark.enabled;
+                          saveWatermarkPreference(enabled);
                           setState((p) => ({
                             ...p,
-                            watermark: { ...p.watermark, enabled: !p.watermark.enabled },
-                          }))
-                        }
+                            watermark: { ...p.watermark, enabled },
+                          }));
+                        }}
                         className={`flex flex-col items-center gap-1 rounded-xl py-2 text-[10.5px] font-medium transition active:scale-[0.96] ${
                           state.watermark.enabled
                             ? 'bg-[#F1F1F4] text-[#18181B] ring-1 ring-black/8'
                             : 'text-[#71717A] hover:bg-[#F4F4F6] hover:text-[#18181B]'
                         }`}
                       >
-                        <BookmarkPlus className="h-3.5 w-3.5" />
+                        {state.watermark.enabled ? (
+                          <Check className="h-3.5 w-3.5" />
+                        ) : (
+                          <BookmarkPlus className="h-3.5 w-3.5" />
+                        )}
                         Sign
                       </button>
                     </div>

@@ -43,10 +43,10 @@ export default function HomePage() {
       {/* Asymmetric Editorial Hero */}
       <main className="relative z-10 mx-auto max-w-6xl px-6 pt-10 pb-20 lg:pt-16">
         <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="text-left lg:col-span-5">
+          <div className="min-w-0 text-left lg:col-span-5">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-1 text-xs font-medium text-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              <span>100% Client-Side · No Sign-up</span>
+              <span>Client-Side Editing &amp; Export · No Sign-up</span>
             </div>
 
             <BlockTextReveal
@@ -107,7 +107,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#E4E4E7] bg-white/80 p-2 shadow-[0_8px_30px_rgba(0,0,0,0.04)] lg:col-span-7">
+          <div className="min-w-0 rounded-2xl border border-[#E4E4E7] bg-white/80 p-2 shadow-[0_8px_30px_rgba(0,0,0,0.04)] lg:col-span-7">
             <HeroShowcase />
           </div>
         </div>
@@ -174,7 +174,7 @@ export default function HomePage() {
                 Private, Instant Export
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
-                Rendered locally with Shiki and HTML5 Canvas. Export 2× Retina WebP (~200 KB),
+                Screenshot and code editing happen in your browser. Export 2× Retina WebP (~200 KB),
                 lossless PNG, or JPEG in one click.
               </p>
             </div>
@@ -187,7 +187,7 @@ export default function HomePage() {
                   {fmt}
                 </span>
               ))}
-              <span className="ml-auto text-[11px] font-medium text-emerald-600">100% Local</span>
+              <span className="ml-auto text-[11px] font-medium text-emerald-600">100% Client-Side</span>
             </div>
           </div>
         </section>
@@ -203,7 +203,7 @@ export default function HomePage() {
               kroma<span className="text-zinc-400">.</span>
             </span>
             <p className="max-w-xs text-xs leading-relaxed text-zinc-500">
-              Browser-native screenshot &amp; code frame studio. Zero uploads, zero sign-up.
+              Edit screenshots and code, then export them in your browser. No sign-up required.
             </p>
           </div>
 
@@ -225,7 +225,9 @@ export default function HomePage() {
           <div className="space-y-2 text-xs">
             <p className="font-semibold text-zinc-950">Specs</p>
             <p className="leading-relaxed text-zinc-500">
-              100% Client-Side · Shiki + HTML5 Canvas · 2× Retina WebP, PNG, JPEG
+              Screenshot editing, code editing, and export are 100%{' '}
+              <span className="whitespace-nowrap">client-side</span> · Shiki + HTML5 Canvas · 2×
+              Retina WebP, PNG, JPEG
             </p>
           </div>
         </div>

@@ -8,7 +8,7 @@
 
 ![kroma. — Screenshot & Code Frame Studio](./public/banner.webp)
 
-`100% Client-Side` · `Zero Sign-Up` · `2× Retina Export` · `Gallery White Studio`
+`Client-Side Editing & Export` · `Zero Sign-Up` · `2× Retina Export` · `Gallery White Studio`
 
 </div>
 
@@ -18,7 +18,7 @@
 
 **Kroma** is a browser-native screenshot and code frame studio built for developers, designers, and indie makers. Drop any image, paste from clipboard (`Ctrl+V`), write syntax-highlighted code, or capture any live URL—then style it with device mockups, mesh gradients, 3D perspective tilt, and film grain.
 
-Everything renders locally in your browser. Your files never leave your device.
+Frame editing and export run in your browser, and uploaded images stay on your device. If you use live URL capture, the URL is sent to the capture service to generate a screenshot; production captures are processed by Microlink.
 
 ---
 

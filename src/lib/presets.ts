@@ -322,7 +322,7 @@ export const INITIAL_STUDIO_STATE: StudioState = {
     position: 'top',
   },
   watermark: {
-    enabled: false,
+    enabled: true,
     text: 'Made with Kroma',
   },
   code: {
