@@ -8,6 +8,7 @@ import { TerminalFrame } from "@/components/frames/TerminalFrame";
 import { CodeEditorFrame } from "@/components/frames/CodeEditorFrame";
 import { MinimalCardFrame } from "@/components/frames/MinimalCardFrame";
 import { DeviceMockupFrame } from "@/components/frames/DeviceMockupFrame";
+import { FrameSignature } from "@/components/canvas/FrameContent";
 
 interface FrameStageProps {
   state: StudioState;
@@ -69,7 +70,7 @@ export function FrameStage({
   return (
     <div
       ref={containerRef}
-      className="relative flex flex-1 items-center justify-center overflow-hidden bg-transparent p-6 pb-20"
+      className="relative flex flex-1 items-center justify-center overflow-hidden bg-transparent p-3 pb-16 lg:p-6 lg:pb-20"
     >
       <div
         style={{
@@ -147,16 +148,8 @@ export function FrameStage({
                 )}
               </div>
             )}
-            {state.watermark.enabled && state.watermark.text && (
-              <div
-                className={`pointer-events-none absolute right-2 z-20 rounded-full border border-white/15 bg-black/35 px-2.5 py-0.5 text-[11px] font-medium text-white/80 backdrop-blur-md ${
-                  state.overlay.enabled && state.overlay.position === "bottom"
-                    ? "top-1.5"
-                    : "bottom-1.5"
-                }`}
-              >
-                {state.watermark.text}
-              </div>
+            {state.frame.style !== "device-laptop" && (
+              <FrameSignature state={state} />
             )}
           </div>
         </div>

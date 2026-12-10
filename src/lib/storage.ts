@@ -1,6 +1,36 @@
 import { StudioState } from '@/types/frame';
 
 const STORAGE_KEY = 'frame-studio-presets-v1';
+const WATERMARK_PREFERENCE_KEY = 'frame-studio-watermark-enabled-v1';
+
+export function loadWatermarkPreference(): boolean | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const preference = localStorage.getItem(WATERMARK_PREFERENCE_KEY);
+    if (preference === 'true') return true;
+    if (preference === 'false') return false;
+    return null;
+  } catch (error) {
+    console.error('Unable to load the signature preference:', error);
+    return null;
+  }
+}
+
+export function saveWatermarkPreference(enabled: boolean): void {
+  try {
+    localStorage.setItem(WATERMARK_PREFERENCE_KEY, String(enabled));
+  } catch (error) {
+    console.error('Unable to save the signature preference:', error);
+  }
+}
+
+export function clearWatermarkPreference(): void {
+  try {
+    localStorage.removeItem(WATERMARK_PREFERENCE_KEY);
+  } catch (error) {
+    console.error('Unable to reset the signature preference:', error);
+  }
+}
 
 export interface SavedPreset {
   id: string;

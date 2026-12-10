@@ -58,7 +58,7 @@ export function StudioControlsPreview() {
           : '~140 KB';
 
   return (
-    <section className="mt-14">
+    <section id="studio" className="mt-14 scroll-mt-16">
       <div className="rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)] sm:p-8">
         <div className="mb-7 max-w-xl space-y-2">
           <span className="inline-flex items-center rounded-full border border-[#E4E4E7] bg-[#FAFAFB] px-3 py-1 text-[11px] font-medium text-zinc-600">
@@ -75,7 +75,7 @@ export function StudioControlsPreview() {
 
         <div className="grid gap-5 lg:grid-cols-3">
           {/* Panel 1: Frame Studio */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FAFAFB] p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+          <div className="mx-auto flex w-full max-w-105 flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FAFAFB] p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] lg:max-w-none">
             <p className="mb-3.5 text-xs font-semibold text-zinc-950">Frame Studio</p>
 
             <div className="grid grid-cols-12 gap-3">
@@ -221,7 +221,7 @@ export function StudioControlsPreview() {
           </div>
 
           {/* Panel 2: Canvas & Mesh */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FAFAFB] p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+          <div className="mx-auto flex w-full max-w-105 flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FAFAFB] p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] lg:max-w-none">
             <p className="mb-3.5 text-xs font-semibold text-zinc-950">Canvas &amp; Mesh</p>
 
             <div className="space-y-3">
@@ -287,7 +287,7 @@ export function StudioControlsPreview() {
           </div>
 
           {/* Panel 3: Export & Share */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FAFAFB] p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+          <div className="mx-auto flex w-full max-w-105 flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FAFAFB] p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] lg:max-w-none">
             <p className="mb-3.5 text-xs font-semibold text-zinc-950">Export &amp; Share</p>
 
             <div className="space-y-3">

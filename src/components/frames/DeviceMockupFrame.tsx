@@ -1,7 +1,12 @@
 'use client';
 
 import React from 'react';
-import { FrameContent, FrameContentProps, getShadowStyle } from '@/components/canvas/FrameContent';
+import {
+  FrameContent,
+  FrameContentProps,
+  FrameSignature,
+  getShadowStyle,
+} from '@/components/canvas/FrameContent';
 
 export function DeviceMockupFrame(props: FrameContentProps) {
   const { state } = props;
@@ -73,6 +78,7 @@ export function DeviceMockupFrame(props: FrameContentProps) {
           )}
           <div className="relative flex-1 overflow-hidden">
             <FrameContent {...props} />
+            <FrameSignature state={state} />
           </div>
         </div>
       </div>

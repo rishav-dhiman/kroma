@@ -10,6 +10,22 @@ export interface FrameContentProps {
   onUploadClick?: () => void;
 }
 
+export function FrameSignature({ state }: Pick<FrameContentProps, 'state'>) {
+  if (!state.watermark.enabled || !state.watermark.text) return null;
+
+  return (
+    <div
+      className={`pointer-events-none absolute right-2 z-20 rounded-full border border-white/15 bg-black/35 px-2.5 py-0.5 text-[11px] font-medium text-white/80 backdrop-blur-md ${
+        state.overlay.enabled && state.overlay.position === 'bottom'
+          ? 'top-1.5'
+          : 'bottom-1.5'
+      }`}
+    >
+      {state.watermark.text}
+    </div>
+  );
+}
+
 export function FrameContent({ state, onUploadClick }: FrameContentProps) {
   if (state.inputMode === 'code') {
     return (
