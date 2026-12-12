@@ -42,7 +42,7 @@ export default function HomePage() {
 
       {/* Asymmetric Editorial Hero */}
       <main className="relative z-10 mx-auto max-w-6xl px-6 pt-10 pb-20 lg:pt-16">
-        <div id="hero" className="grid scroll-mt-16 items-center gap-10 lg:grid-cols-12">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="min-w-0 text-left lg:col-span-5">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-1 text-xs font-medium text-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -115,10 +115,7 @@ export default function HomePage() {
         <BeforeAfterShowcase />
 
         {/* 3-Column Bento Studio Grid */}
-        <section
-          id="features"
-          className="mt-24 scroll-mt-16 grid gap-5 border-t border-zinc-200/80 pt-14 md:grid-cols-3"
-        >
+        <section className="mt-24 grid gap-5 border-t border-zinc-200/80 pt-14 md:grid-cols-3">
           <div className="flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
             <div>
               <div className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200/80 bg-zinc-50 text-zinc-900">

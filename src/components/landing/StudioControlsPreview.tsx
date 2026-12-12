@@ -58,7 +58,7 @@ export function StudioControlsPreview() {
           : '~140 KB';
 
   return (
-    <section id="studio" className="mt-14 scroll-mt-16">
+    <section className="mt-14">
       <div className="rounded-2xl border border-[#E4E4E7] bg-white p-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)] sm:p-8">
         <div className="mb-7 max-w-xl space-y-2">
           <span className="inline-flex items-center rounded-full border border-[#E4E4E7] bg-[#FAFAFB] px-3 py-1 text-[11px] font-medium text-zinc-600">

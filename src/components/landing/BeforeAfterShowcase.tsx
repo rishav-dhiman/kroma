@@ -17,7 +17,7 @@ export function BeforeAfterShowcase() {
   };
 
   return (
-    <section id="before-after" className="mt-20 scroll-mt-16 border-t border-[#E4E4E7] pt-14">
+    <section className="mt-20 border-t border-[#E4E4E7] pt-14">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-medium uppercase tracking-widest text-zinc-400">
