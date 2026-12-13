@@ -22,6 +22,14 @@ Frame editing and export run in your browser, and uploaded images stay on your d
 
 ---
 
+## Why I Built Kroma
+
+I started building Kroma while working on my portfolio ([imrishav.in](https://imrishav.in)). I needed a clean way to frame my project previews and code snippets, and after trying a few tools online, none of them felt quite right for the look I wanted.
+
+So I built Kroma to solve it for myself, and then polished it up so anyone else can use it too. It's a free browser-based tool where you can frame screenshots, code, or live webpages without signing up.
+
+---
+
 ## Studio Capabilities
 
 | Area                   | Capabilities                                                                                                   |
