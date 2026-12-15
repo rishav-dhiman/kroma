@@ -2,6 +2,12 @@
 
 # kroma.
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=flat-square&logo=vercel)](HTTPS_kroma-frame-studio.vercel.app/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs)](HTTPS_nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](HTTPS_www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](HTTPS_opensource.org/licenses/MIT)
+
+
 **Turn raw screenshots and code snippets into studio-grade frames, right in your browser.**
 
 **[Launch Live Studio →](https://kroma-frame-studio.vercel.app/)**
@@ -113,3 +119,4 @@ pnpm build
 1. Import the repository on [Vercel](https://vercel.com) and click **Deploy**.
 2. Set `NEXT_PUBLIC_SITE_URL` (`https://kroma-frame-studio.vercel.app`) in **Project Settings → Environment Variables** so Open Graph metadata (`og-card.webp`) and `sitemap.xml` resolve cleanly.
 3. Enable **Analytics** in the Vercel dashboard to track unique visitors without cookies.
+
