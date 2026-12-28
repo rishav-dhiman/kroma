@@ -232,6 +232,26 @@ export default function HomePage() {
           </div>
         </div>
 
+        <section
+          aria-label="About Kroma"
+          className="border-t border-[#E4E4E7] bg-white/60"
+        >
+          <div className="mx-auto max-w-6xl px-6 py-8">
+            <h2 className="text-sm font-semibold tracking-tight text-zinc-950">
+              A browser-based screenshot mockup &amp; code frame studio
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-600">
+              Kroma helps developers, designers, and indie makers frame code
+              snippets with Shiki syntax highlighting and polish product
+              screenshots inside browser, terminal, laptop, and phone mockups.
+              Add mesh gradients, subtle film grain, and 3D perspective tilt,
+              then export crisp 2× Retina WebP, PNG, or JPEG images directly in
+              your browser—100% client-side with zero uploads and no sign-up
+              required.
+            </p>
+          </div>
+        </section>
+
         <div className="border-t border-[#E4E4E7]">
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6 text-xs text-zinc-500">
             <p>
